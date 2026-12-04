@@ -1,0 +1,24 @@
+{
+  "schema_version": "pointcloudlab.dataset.v2",
+  "dataset_id": "cave_lower_right",
+  "version": "v1",
+  "kind": "geometry_pair",
+  "description": "User-selected cave pair; processing status and evidence are maintained in docs/studies/cave_geometry/data_audit.md.",
+  "fine": {
+    "path": "data/raw/20260921_南壁右下小佛像.ply",
+    "unit": "mm",
+    "device": "INSPIRE 2",
+    "scan_mode": null,
+    "stitching_mode": "feature_tracking"
+  },
+  "coarse": {
+    "path": "data/raw/20260922-路洞南壁rosbag录制后跑算法.pcd",
+    "unit": "m",
+    "device": "MID-360 + camera + FAST-LIVO2",
+    "processing_stage": "final_map",
+    "range_m": null
+  },
+  "T_fine_to_coarse_m": null,
+  "alignment_basis": null,
+  "comparison_roi_m": null
+}

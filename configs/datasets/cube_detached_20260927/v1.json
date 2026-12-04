@@ -1,0 +1,19 @@
+{
+  "schema_version": "pointcloudlab.dataset.v2",
+  "dataset_id": "20260927_detached_cube_02-1",
+  "version": "v1",
+  "kind": "cube_board_pair",
+  "description": "修改输入点云和方法后的运行配置",
+  "units": {
+    "source": "mm",
+    "target": "m"
+  },
+  "inputs": {
+    "source_full": "data/raw/20260927_cubu_board.ply",
+    "target_full": "data/raw/20260927_cubu_board.pcd",
+    "source_roi": "data/processed/20260927_cubu_board.ply",
+    "target_roi": "data/processed/20260927_cubu_board.pcd",
+    "target_board_manual": null,
+    "target_object_manual": null
+  }
+}

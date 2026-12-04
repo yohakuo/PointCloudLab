@@ -1,0 +1,20 @@
+{
+  "schema_version": "pointcloudlab.cave_roi_candidate.v1",
+  "source_dataset_manifest": "configs/datasets/cave_lower_right/v1.json",
+  "source_role": "coarse",
+  "candidate": {
+    "path": "outputs/cave_geometry/coarse_relocation/20261026_user_reselect_a04/new_candidate_unverified.pcd",
+    "unit": "m",
+    "role": "user_drawn_new_coarse_candidate_awaiting_target_review",
+    "coordinate_relation_to_coarse": "identical_original_FAST_coordinates",
+    "metadata_basis": "user-submitted a03 JSON bound to original-map hash; original parent records copied without changing coordinates or fields"
+  },
+  "status": "user_requested_prism_exported_target_and_common_coverage_unconfirmed",
+  "point_count": 4490,
+  "candidate_sha256": "21155228442f621138cd575b26df6968d27f246874a7e391f006cecf13538646",
+  "selection_file": "outputs/cave_geometry/coarse_relocation/20261026_user_reselect_a04/user_selection_original.json",
+  "parent_original_rows": "outputs/cave_geometry/coarse_relocation/20261026_user_reselect_a04/new_candidate_parent_raw_indices.npy",
+  "verification_report": "outputs/cave_geometry/coarse_relocation/20261026_user_reselect_a04_verification/verification.json",
+  "T_fine_to_coarse_m": null,
+  "confirmed_correspondence": false
+}

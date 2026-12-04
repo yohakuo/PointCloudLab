@@ -1,0 +1,112 @@
+{
+  "schema": "pointcloudlab.cave_preexperiment_recipe.v1",
+  "version": "v2",
+  "status": "proposal_pending_user_review",
+  "preprocessing": {
+    "voxel_m": 0.009,
+    "voxel_origin_m": [
+      0,
+      0,
+      0
+    ],
+    "representative": "first_original_row_per_native_origin_voxel",
+    "remove_nonfinite": true,
+    "exact_duplicates": "keep_first_original_row",
+    "smoothing": null,
+    "statistical_outlier_filter": null,
+    "normal_radius_m": 0.018,
+    "normal_max_nn_including_self": 30,
+    "normal_estimator": "smallest_eigenvector_of_population_covariance_on_strict_radius_capped_neighbors",
+    "normal_orientation": "positive_dot_with_bound_independent_display_n; canonical_component_tie_break",
+    "normal_sign_physical_relation": "unknown; fixed computational convention only, no match-driven sign flips",
+    "minimum_neighbors_including_self": 3,
+    "minimum_second_to_largest_eigenvalue_ratio": 0.000001,
+    "low_support_warning_other_neighbors_below": 10,
+    "low_support_policy": "retain_and_report_if_numerically_valid",
+    "feature_radius_m": 0.045,
+    "feature_max_nn_including_self": 100
+  },
+  "gicp": {
+    "max_correspondence_distance_m": 0.018,
+    "max_iteration": 100,
+    "relative_fitness": 0.000001,
+    "relative_rmse": 0.000001,
+    "covariance_neighborhood": "same_bounded_neighbors_as_normal_estimation",
+    "covariance_model": "I + (epsilon - 1) * n * n_transpose",
+    "covariance_epsilon_dimensionless": 0.001,
+    "covariance_interpretation": "tangent_plane_relative_weight; not empirical_measurement_covariance",
+    "precomputed_covariances_required": true,
+    "same_for_manual_and_automatic": true,
+    "init_required": true,
+    "default_identity_init_allowed": false
+  },
+  "ransac": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "source": "metric_INSPIRE",
+    "target": "FAST_native_metres",
+    "ransac_n": 4,
+    "with_scaling": false,
+    "max_correspondence_distance_m": 0.0135,
+    "edge_length_checker": 0.9,
+    "normal_checker": null,
+    "mutual_filter": true,
+    "library_mutual_fallback": "Open3D_0.19_feature_matching_API_may_fall_back_to_one_way_matches; record_actual_match_counts_and_warning",
+    "max_iteration": 100000,
+    "confidence": 0.999,
+    "manual_points_or_transform_read": false,
+    "normal_sign_branch_search": false
+  },
+  "evaluation": {
+    "primary": "same_fixed_9mm_representatives_as_solver; in_sample_fit_diagnostic",
+    "secondary": "all_unique_finite_original_work_window_points; in_sample_dense_diagnostic",
+    "directions": [
+      "transformed_fine_to_coarse",
+      "coarse_to_transformed_fine"
+    ],
+    "quantiles": [
+      0,
+      0.01,
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95,
+      0.99,
+      1
+    ],
+    "quantile_truncation": null,
+    "gates_m": [
+      0.009,
+      0.018,
+      0.036
+    ],
+    "gate_inclusion": "distance_less_than_or_equal_to_gate",
+    "ratio_denominator": "all_finite_source_points_of_each_named_direction_and_pointset",
+    "inlier_rmse": "sqrt(mean(d_squared_for_inliers)); null_if_no_inliers",
+    "direction_aggregation": "report_separately; do_not_pool_different_densities",
+    "permitted_claim": "fixed_work_window_fit_and_internal_diagnostics_only",
+    "independent_holdout": null,
+    "absolute_accuracy_reference": null
+  },
+  "execution": {
+    "threads": 1,
+    "point_order": "ascending_original_row",
+    "shared_preprocessing_for_three_seeds": true,
+    "timeout_seconds_per_critical_task": 1800,
+    "automatic_stage_chaining": false
+  },
+  "feature_dependency": {
+    "local_support_bound_formula": "2 * feature_radius + normal_radius",
+    "local_support_bound_m": 0.108,
+    "holdout_rule": "current_work_windows_are_scale_exposed_and_not_strict_holdout_eligible; spatial_guard_alone_cannot_restore_independence",
+    "bound_scope": "fixed_representative_graph_only; not an end-to-end raw-input holdout certificate",
+    "other_dependencies": "native-origin voxel selection and historical independent display-frame anchors are separately bound; exposed work windows cannot become strict holdout"
+  },
+  "transform_direction": "metric_INSPIRE_to_FAST_native_map",
+  "T_fine_to_coarse_m": null,
+  "parameters_frozen": false
+}

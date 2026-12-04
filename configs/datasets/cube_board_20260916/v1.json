@@ -1,0 +1,19 @@
+{
+  "schema_version": "pointcloudlab.dataset.v2",
+  "dataset_id": "20260916_formal",
+  "version": "v1",
+  "kind": "cube_board_pair",
+  "description": "INSPIRE 2 与 FAST-LIVO2 当前正式配准数据",
+  "units": {
+    "source": "mm",
+    "target": "m"
+  },
+  "inputs": {
+    "source_full": "data/raw/20260916_cubu_board.ply",
+    "target_full": "data/raw/09171118_cubu_board.pcd",
+    "source_roi": "data/processed/20260916_cubu_board.ply",
+    "target_roi": "data/processed/09171118_cubu_board.pcd",
+    "target_board_manual": null,
+    "target_object_manual": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "pointcloudlab.cave_roi_candidate.v1",
+  "source_dataset_manifest": "configs/datasets/cave_lower_right/v1.json",
+  "source_role": "coarse",
+  "candidate": {
+    "path": "data/processed/09221049-路洞南壁rosbag_fo.pcd",
+    "unit": "m",
+    "role": "approximate_corresponding_region_after_export_correction",
+    "coordinate_relation_to_coarse": "same_coordinates_user_confirmed",
+    "metadata_basis": "user acknowledged incorrect export and authorized replacement on 2026-10-23; original parent records and coordinates preserved"
+  },
+  "status": "corrected_candidate_probable_target_shared_coverage_unconfirmed",
+  "verification_report": "docs/studies/cave_geometry/p1_preview_20261023.md",
+  "current_identity_record": "outputs/cave_geometry/p1_roi_correction/20261023_160023_0ae74114/correction.json"
+}
