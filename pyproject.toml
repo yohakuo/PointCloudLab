@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pointcloud-registration"
+version = "0.1.0"
+description = "Cross-source point-cloud registration utilities and cave geometry workflow."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "open3d==0.19.0",
+    "numpy==2.5.3",
+    "scipy==1.18.1",
+    "matplotlib==3.11.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pointcloud_registration*"]
